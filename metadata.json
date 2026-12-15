@@ -1,0 +1,6 @@
+{
+  "name": "NiagaFlow",
+  "description": "Aplikasi penjualan, inventaris real-time, ekspor-impor Excel, notifikasi stok menipis, akses 3 peran (Manajemen, Pergudangan, Karyawan), dan chatbot AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

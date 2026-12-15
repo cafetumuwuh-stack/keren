@@ -1,0 +1,585 @@
+{
+  "entities": {
+    "StaffAccount": {
+      "title": "StaffAccount",
+      "description": "Role-based staff credential account (Manajemen, Pergudangan, Karyawan).",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["MANAJEMEN", "PERGUDANGAN", "KARYAWAN"] },
+        "passwordHash": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "fullName", "role", "passwordHash", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Tumuwuh Cafe & Bar inventory/service item with pricing, equity, cup dosing, and revenue center.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "unit": { "type": "string" },
+        "sellPrice": { "type": "integer" },
+        "costPrice": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "minStock": { "type": "integer" },
+        "warehouseRack": { "type": "string" },
+        "revenueCenter": { "type": "string" },
+        "unitVolumeMl": { "type": "integer" },
+        "cupDoseMl": { "type": "integer" },
+        "billingMode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "category", "unit", "sellPrice", "costPrice", "stock", "minStock", "warehouseRack", "revenueCenter", "unitVolumeMl", "cupDoseMl", "billingMode", "createdAt", "updatedAt"]
+    },
+    "SaleTransaction": {
+      "title": "SaleTransaction",
+      "description": "Completed POS or imported Loyverse transaction tagged with revenue center, shift, and payment method.",
+      "type": "object",
+      "properties": {
+        "invoiceNo": { "type": "string" },
+        "cashierId": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "customerName": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "revenueCenter": { "type": "string" },
+        "shift": { "type": "integer" },
+        "source": { "type": "string" },
+        "totalAmount": { "type": "integer" },
+        "totalCost": { "type": "integer" },
+        "itemCount": { "type": "integer" },
+        "itemsSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNo", "cashierId", "cashierName", "customerName", "paymentMethod", "revenueCenter", "shift", "source", "totalAmount", "totalCost", "itemCount", "itemsSummary", "createdAt", "updatedAt"]
+    },
+    "ProcurementOrder": {
+      "title": "ProcurementOrder",
+      "description": "Warehouse procurement PO tracking approval, purchasing, shipping, and receipt.",
+      "type": "object",
+      "properties": {
+        "poNumber": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitCost": { "type": "integer" },
+        "totalCost": { "type": "integer" },
+        "status": { "type": "string", "enum": ["MENUNGGU_APPROVAL", "DISETUJUI", "BELANJA_PROSES", "DALAM_PENGIRIMAN", "DITERIMA", "DITOLAK"] },
+        "requestedBy": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "shippingTracking": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["poNumber", "supplierName", "productId", "productName", "sku", "quantity", "unitCost", "totalCost", "status", "requestedBy", "approvedBy", "shippingTracking", "notes", "createdAt", "updatedAt"]
+    },
+    "StockAlert": {
+      "title": "StockAlert",
+      "description": "Low-stock alert record.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "sku": { "type": "string" },
+        "currentStock": { "type": "integer" },
+        "minStock": { "type": "integer" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "sku", "currentStock", "minStock", "resolved", "createdAt", "updatedAt"]
+    },
+    "StockOpname": {
+      "title": "StockOpname",
+      "description": "Physical vs system inventory count variance record.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "sku": { "type": "string" },
+        "productName": { "type": "string" },
+        "unit": { "type": "string" },
+        "systemStock": { "type": "integer" },
+        "physicalStock": { "type": "integer" },
+        "variance": { "type": "integer" },
+        "unitCost": { "type": "integer" },
+        "varianceValue": { "type": "integer" },
+        "adjustmentApplied": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "performedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "sku", "productName", "unit", "systemStock", "physicalStock", "variance", "unitCost", "varianceValue", "adjustmentApplied", "notes", "performedBy", "createdAt", "updatedAt"]
+    },
+    "LoginHistory": {
+      "title": "LoginHistory",
+      "description": "Staff login audit trail across devices.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "fullName", "role", "deviceName", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable operational audit log visible to Manajemen.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorName", "actorRole", "action", "targetType", "targetId", "summary", "deviceName", "createdAt", "updatedAt"]
+    },
+    "RevenueCenter": {
+      "title": "RevenueCenter",
+      "description": "Tumuwuh revenue centers including customizable Tenant Luar locations.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "locationNote": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "locationNote", "active", "createdAt", "updatedAt"]
+    },
+    "MasterMenuItem": {
+      "title": "MasterMenuItem",
+      "description": "Tumuwuh master menu (Bar, Billiard, GOR) with editable prices, businessUnit, and everSold guard.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "segment": { "type": "string", "enum": ["MINUMAN", "BILLIARD", "TAMBAHAN", "GOR"] },
+        "businessUnit": { "type": "string", "enum": ["BAR", "BILLIARD", "GOR"] },
+        "posCategory": { "type": "string" },
+        "price": { "type": "integer" },
+        "manualHpp": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "everSold": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "segment", "price", "active", "createdAt", "updatedAt"]
+    },
+    "DailyMenuSale": {
+      "title": "DailyMenuSale",
+      "description": "Daily menu order line with cash and QRIS quantities per date.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "menuName": { "type": "string" },
+        "segment": { "type": "string", "enum": ["MINUMAN", "BILLIARD", "TAMBAHAN", "GOR"] },
+        "unitPrice": { "type": "integer" },
+        "cashQty": { "type": "integer" },
+        "qrisQty": { "type": "integer" },
+        "cashierId": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "monthKey", "menuName", "segment", "unitPrice", "cashQty", "qrisQty", "cashierId", "cashierName", "createdAt", "updatedAt"]
+    },
+    "DailyCashLedger": {
+      "title": "DailyCashLedger",
+      "description": "Per-date cash/bank/online revenue and expense ledger matching DATA CASH / DATA <BULAN>.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "onlineAmount": { "type": "integer" },
+        "minumanCash": { "type": "integer" },
+        "minumanBank": { "type": "integer" },
+        "billiardCash": { "type": "integer" },
+        "billiardBank": { "type": "integer" },
+        "gorCash": { "type": "integer" },
+        "gorBank": { "type": "integer" },
+        "debitTotal": { "type": "integer" },
+        "expenseFee": { "type": "integer" },
+        "expenseBahan": { "type": "integer" },
+        "expenseLainnya": { "type": "integer" },
+        "notes": { "type": "string" },
+        "recordedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "monthKey", "onlineAmount", "minumanCash", "minumanBank", "billiardCash", "billiardBank", "expenseFee", "expenseBahan", "expenseLainnya", "notes", "recordedBy", "createdAt", "updatedAt"]
+    },
+    "MonthlyFinanceInput": {
+      "title": "MonthlyFinanceInput",
+      "description": "Monthly operating expenses, depreciation, tax%, working capital, capex, and profit-sharing parameters.",
+      "type": "object",
+      "properties": {
+        "monthKey": { "type": "string" },
+        "gajiInsentif": { "type": "integer" },
+        "sewa": { "type": "integer" },
+        "listrikAirInternet": { "type": "integer" },
+        "pemasaranPromosi": { "type": "integer" },
+        "perawatanPerlengkapan": { "type": "integer" },
+        "biayaOperasionalLain": { "type": "integer" },
+        "penyesuaianBilliardManual": { "type": "integer" },
+        "penyusutanAset": { "type": "integer" },
+        "pajakPersen": { "type": "number" },
+        "perubahanModalKerja": { "type": "integer" },
+        "capex": { "type": "integer" },
+        "bagiHasilPersen": { "type": "number" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["monthKey", "gajiInsentif", "sewa", "listrikAirInternet", "pemasaranPromosi", "perawatanPerlengkapan", "biayaOperasionalLain", "penyesuaianBilliardManual", "penyusutanAset", "pajakPersen", "perubahanModalKerja", "capex", "bagiHasilPersen", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "Ingredient": {
+      "title": "Ingredient",
+      "description": "Warehouse raw ingredient with pack size, weighted-avg unit cost, cup dose, and live stockQty.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "unit": { "type": "string", "enum": ["g", "ml", "pcs"] },
+        "packSizeQty": { "type": "number" },
+        "packPrice": { "type": "integer" },
+        "costPerUnit": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "minStockQty": { "type": "number" },
+        "targetStockQty": { "type": "number" },
+        "cupDose": { "type": "number" },
+        "category": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "unit", "packSizeQty", "packPrice", "costPerUnit", "stockQty", "minStockQty", "cupDose", "category", "active", "createdAt", "updatedAt"]
+    },
+    "MenuRecipeLine": {
+      "title": "MenuRecipeLine",
+      "description": "BOM recipe ingredient dosage per menu item.",
+      "type": "object",
+      "properties": {
+        "menuId": { "type": "string" },
+        "menuName": { "type": "string" },
+        "ingredientId": { "type": "string" },
+        "ingredientName": { "type": "string" },
+        "ingredientUnit": { "type": "string", "enum": ["g", "ml", "pcs"] },
+        "dosage": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["menuId", "menuName", "ingredientId", "ingredientName", "ingredientUnit", "dosage", "createdAt", "updatedAt"]
+    },
+    "ShiftSession": {
+      "title": "ShiftSession",
+      "description": "Cashier shift drawer session (1/2/3), expected cash, variance, and lock on close.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string", "enum": ["MANAJEMEN", "PERGUDANGAN", "KARYAWAN"] },
+        "shiftNumber": { "type": "integer" },
+        "openedAtMillis": { "type": "integer" },
+        "closedAtMillis": { "type": "integer" },
+        "openingCash": { "type": "integer" },
+        "closingPhysicalCash": { "type": "integer" },
+        "expectedCash": { "type": "integer" },
+        "cashVariance": { "type": "integer" },
+        "cashSalesTotal": { "type": "integer" },
+        "qrisSalesTotal": { "type": "integer" },
+        "debitSalesTotal": { "type": "integer" },
+        "onlineSalesTotal": { "type": "integer" },
+        "bonCreatedTotal": { "type": "integer" },
+        "bonCashCollectedTotal": { "type": "integer" },
+        "bonNonCashCollectedTotal": { "type": "integer" },
+        "cashInTotal": { "type": "integer" },
+        "cashOutTotal": { "type": "integer" },
+        "transactionCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "deviceTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "userName", "userRole", "shiftNumber", "openedAtMillis", "openingCash", "expectedCash", "cashVariance", "cashSalesTotal", "qrisSalesTotal", "debitSalesTotal", "onlineSalesTotal", "bonCreatedTotal", "bonCashCollectedTotal", "bonNonCashCollectedTotal", "cashInTotal", "cashOutTotal", "transactionCount", "notes", "status", "deviceTag", "createdAt", "updatedAt"]
+    },
+    "ShiftCashMovement": {
+      "title": "ShiftCashMovement",
+      "description": "Cash In or Cash Out entry recorded during an open shift.",
+      "type": "object",
+      "properties": {
+        "shiftId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "type": { "type": "string", "enum": ["MASUK", "KELUAR"] },
+        "category": { "type": "string" },
+        "amount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "shiftNumber": { "type": "integer" },
+        "recordedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shiftId", "dateKey", "monthKey", "type", "category", "amount", "notes", "staffId", "staffName", "shiftNumber", "recordedAtMillis", "createdAt", "updatedAt"]
+    },
+    "PosTransaction": {
+      "title": "PosTransaction",
+      "description": "Integrated POS receipt with businessUnit/HPP snapshots, split/bon payments, and PIN-gated void support.",
+      "type": "object",
+      "properties": {
+        "receiptNo": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "shiftId": { "type": "string" },
+        "shiftNumber": { "type": "integer" },
+        "cashierId": { "type": "string" },
+        "cashierName": { "type": "string" },
+        "customerName": { "type": "string" },
+        "subtotal": { "type": "integer" },
+        "discountLabel": { "type": "string" },
+        "discountAmount": { "type": "integer" },
+        "total": { "type": "integer" },
+        "hppTotal": { "type": "integer" },
+        "hppIncomplete": { "type": "boolean" },
+        "grossProfit": { "type": "integer" },
+        "status": { "type": "string", "enum": ["LUNAS", "BON", "VOID"] },
+        "primaryMethod": { "type": "string", "enum": ["CASH", "QRIS", "DEBIT", "ONLINE", "SPLIT", "BON"] },
+        "onlinePlatform": { "type": "string" },
+        "onlineCommission": { "type": "integer" },
+        "paidAmount": { "type": "integer" },
+        "remainingBon": { "type": "integer" },
+        "cashTendered": { "type": "integer" },
+        "cashChange": { "type": "integer" },
+        "itemsJson": { "type": "string" },
+        "paymentsJson": { "type": "string" },
+        "voidReason": { "type": "string" },
+        "voidedBy": { "type": "string" },
+        "voidedAtMillis": { "type": "integer" },
+        "createdAtMillis": { "type": "integer" },
+        "deviceTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["receiptNo", "dateKey", "monthKey", "shiftId", "shiftNumber", "cashierId", "cashierName", "customerName", "subtotal", "discountLabel", "discountAmount", "total", "hppTotal", "hppIncomplete", "grossProfit", "status", "primaryMethod", "onlinePlatform", "onlineCommission", "paidAmount", "remainingBon", "cashTendered", "cashChange", "itemsJson", "paymentsJson", "voidReason", "voidedBy", "createdAtMillis", "deviceTag", "createdAt", "updatedAt"]
+    },
+    "StockMutation": {
+      "title": "StockMutation",
+      "description": "Immutable ingredient stock movement audit trail (JUAL, MASUK, OPNAME, VOID).",
+      "type": "object",
+      "properties": {
+        "ingredientId": { "type": "string" },
+        "ingredientName": { "type": "string" },
+        "unit": { "type": "string", "enum": ["g", "ml", "pcs"] },
+        "type": { "type": "string", "enum": ["JUAL", "MASUK", "OPNAME", "VOID"] },
+        "qtyDelta": { "type": "number" },
+        "stockBefore": { "type": "number" },
+        "stockAfter": { "type": "number" },
+        "unitCostSnapshot": { "type": "number" },
+        "totalCostValue": { "type": "integer" },
+        "supplierName": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "notes": { "type": "string" },
+        "actorName": { "type": "string" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ingredientId", "ingredientName", "unit", "type", "qtyDelta", "stockBefore", "stockAfter", "unitCostSnapshot", "totalCostValue", "supplierName", "referenceId", "notes", "actorName", "createdAtMillis", "createdAt", "updatedAt"]
+    },
+    "StorePosSettings": {
+      "title": "StorePosSettings",
+      "description": "Store-wide POS configuration including hashed Management PIN, shift allowances, discount presets, and commission rates.",
+      "type": "object",
+      "properties": {
+        "managementPinHash": { "type": "string" },
+        "blockOutOfStock": { "type": "boolean" },
+        "maxCashierDiscountPercent": { "type": "number" },
+        "shift12Allowance": { "type": "integer" },
+        "shift3Allowance": { "type": "integer" },
+        "gofoodCommissionPct": { "type": "number" },
+        "grabfoodCommissionPct": { "type": "number" },
+        "shopeefoodCommissionPct": { "type": "number" },
+        "discountPresetsJson": { "type": "string" },
+        "receiptHeader": { "type": "string" },
+        "receiptSubHeader": { "type": "string" },
+        "receiptFooter": { "type": "string" },
+        "requireSoBeforeCloseShift": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["managementPinHash", "blockOutOfStock", "maxCashierDiscountPercent", "shift12Allowance", "shift3Allowance", "gofoodCommissionPct", "grabfoodCommissionPct", "shopeefoodCommissionPct", "discountPresetsJson", "receiptHeader", "receiptSubHeader", "receiptFooter", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "IngredientStockOpname": {
+      "title": "IngredientStockOpname",
+      "description": "Ingredient stock opname submission from Karyawan/Gudang detecting low-stock items.",
+      "type": "object",
+      "properties": {
+        "shiftId": { "type": "string" },
+        "shiftNumber": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "staffRole": { "type": "string", "enum": ["MANAJEMEN", "PERGUDANGAN", "KARYAWAN"] },
+        "totalItems": { "type": "integer" },
+        "belowStandardCount": { "type": "integer" },
+        "itemsJson": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shiftId", "shiftNumber", "dateKey", "monthKey", "staffId", "staffName", "staffRole", "totalItems", "belowStandardCount", "itemsJson", "notes", "createdAtMillis", "createdAt", "updatedAt"]
+    },
+    "PurchaseRequisition": {
+      "title": "PurchaseRequisition",
+      "description": "Purchase requisition workflow (DRAFT -> DIAJUKAN -> DISETUJUI/DITOLAK -> BARANG_DITERIMA).",
+      "type": "object",
+      "properties": {
+        "requestNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "DIAJUKAN", "DISETUJUI", "DITOLAK", "BARANG_DITERIMA"] },
+        "sourceType": { "type": "string", "enum": ["STOCK_OPNAME", "MANUAL"] },
+        "sourceSoId": { "type": "string" },
+        "sourceSummary": { "type": "string" },
+        "reason": { "type": "string" },
+        "itemsJson": { "type": "string" },
+        "totalEstimatedCost": { "type": "integer" },
+        "totalActualCost": { "type": "integer" },
+        "createdByStaffId": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "submittedByStaffId": { "type": "string" },
+        "submittedByName": { "type": "string" },
+        "submittedAtMillis": { "type": "integer" },
+        "decidedByStaffId": { "type": "string" },
+        "decidedByName": { "type": "string" },
+        "decidedAtMillis": { "type": "integer" },
+        "decisionNote": { "type": "string" },
+        "receivedByStaffId": { "type": "string" },
+        "receivedByName": { "type": "string" },
+        "receivedAtMillis": { "type": "integer" },
+        "supplierName": { "type": "string" },
+        "receiptNotes": { "type": "string" },
+        "cashMovementId": { "type": "string" },
+        "createdAtMillis": { "type": "integer" },
+        "updatedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestNumber", "status", "sourceType", "sourceSoId", "sourceSummary", "reason", "itemsJson", "totalEstimatedCost", "totalActualCost", "createdByStaffId", "createdByName", "submittedByStaffId", "submittedByName", "decidedByStaffId", "decidedByName", "decisionNote", "receivedByStaffId", "receivedByName", "supplierName", "receiptNotes", "cashMovementId", "createdAtMillis", "updatedAtMillis", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/staff_accounts/{staffDocId}": {
+      "schema": { "$ref": "#/entities/StaffAccount" },
+      "description": "Role-based staff accounts."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Inventory items, services, and recipe cup dosing."
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleTransaction" },
+      "description": "Sales transactions across Bar, GOR, Billiard, and Tenant Luar."
+    },
+    "/users/{userId}/procurements/{procurementId}": {
+      "schema": { "$ref": "#/entities/ProcurementOrder" },
+      "description": "Warehouse procurement and shipping orders."
+    },
+    "/users/{userId}/stock_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/StockAlert" },
+      "description": "Low-stock alert log."
+    },
+    "/users/{userId}/stock_opnames/{opnameId}": {
+      "schema": { "$ref": "#/entities/StockOpname" },
+      "description": "Stock opname system vs physical counts."
+    },
+    "/users/{userId}/login_history/{historyId}": {
+      "schema": { "$ref": "#/entities/LoginHistory" },
+      "description": "Staff login history across devices."
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Management audit log."
+    },
+    "/users/{userId}/revenue_centers/{centerId}": {
+      "schema": { "$ref": "#/entities/RevenueCenter" },
+      "description": "Revenue centers and Tenant Luar locations."
+    },
+    "/users/{userId}/master_menu/{menuId}": {
+      "schema": { "$ref": "#/entities/MasterMenuItem" },
+      "description": "Master menu & Billiard package prices."
+    },
+    "/users/{userId}/daily_menu_sales/{entryId}": {
+      "schema": { "$ref": "#/entities/DailyMenuSale" },
+      "description": "Daily menu sales entries with Cash & QRIS counts."
+    },
+    "/users/{userId}/daily_cash_ledger/{ledgerId}": {
+      "schema": { "$ref": "#/entities/DailyCashLedger" },
+      "description": "Daily cash, bank/QRIS, online, and expense ledger."
+    },
+    "/users/{userId}/monthly_finance_inputs/{monthDocId}": {
+      "schema": { "$ref": "#/entities/MonthlyFinanceInput" },
+      "description": "Monthly operational expenses & FCF parameters."
+    },
+    "/users/{userId}/ingredients/{ingredientId}": {
+      "schema": { "$ref": "#/entities/Ingredient" },
+      "description": "Raw warehouse ingredients tracked by g/ml/pcs."
+    },
+    "/users/{userId}/menu_recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/MenuRecipeLine" },
+      "description": "BOM recipe ingredient lines per menu."
+    },
+    "/users/{userId}/shift_sessions/{shiftId}": {
+      "schema": { "$ref": "#/entities/ShiftSession" },
+      "description": "Cashier shift drawer sessions and close reconciliations."
+    },
+    "/users/{userId}/shift_cash_movements/{movementId}": {
+      "schema": { "$ref": "#/entities/ShiftCashMovement" },
+      "description": "Shift cash in and cash out entries."
+    },
+    "/users/{userId}/pos_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/PosTransaction" },
+      "description": "Integrated POS receipts with HPP, split/bon, and void status."
+    },
+    "/users/{userId}/stock_mutations/{mutationId}": {
+      "schema": { "$ref": "#/entities/StockMutation" },
+      "description": "Immutable ingredient stock mutation audit trail."
+    },
+    "/users/{userId}/pos_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StorePosSettings" },
+      "description": "Store POS configuration and hashed Management PIN."
+    },
+    "/users/{userId}/ingredient_stock_opnames/{soId}": {
+      "schema": { "$ref": "#/entities/IngredientStockOpname" },
+      "description": "Immutable ingredient stock opname batches submitted from POS/Warehouse."
+    },
+    "/users/{userId}/purchase_requisitions/{reqId}": {
+      "schema": { "$ref": "#/entities/PurchaseRequisition" },
+      "description": "Purchase requisition workflow from Stock Opname detection to Management approval and stock receipt."
+    }
+  }
+}
